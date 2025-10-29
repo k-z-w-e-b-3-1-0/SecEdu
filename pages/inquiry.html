@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お問い合わせ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 48px auto;
+      padding: 32px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    p.description {
+      margin-bottom: 2rem;
+      color: #555555;
+      line-height: 1.6;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333333;
+    }
+
+    input,
+    textarea {
+      font-size: 1rem;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      transition: border-color 0.2s ease-in-out;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    button {
+      align-self: flex-start;
+      background-color: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>お問い合わせ</h1>
+    <p class="description">
+      研修への参加を希望される方は、以下のフォームからご連絡ください。
+      申し込み者のメールアドレスを入力いただくと、担当者から折り返しご案内します。
+    </p>
+    <form action="/submit" method="post">
+      <div>
+        <label for="full-name">お名前</label>
+        <input type="text" id="full-name" name="full_name" placeholder="例：情報 太郎" required />
+      </div>
+      <div>
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" required />
+      </div>
+      <div>
+        <label for="organization">所属</label>
+        <input type="text" id="organization" name="organization" placeholder="例：セキュリティ大学" />
+      </div>
+      <div>
+        <label for="message">お問い合わせ内容</label>
+        <textarea id="message" name="message" placeholder="お問い合わせ内容をご記入ください。" required></textarea>
+      </div>
+      <button type="submit">送信</button>
+    </form>
+  </main>
+</body>
+</html>

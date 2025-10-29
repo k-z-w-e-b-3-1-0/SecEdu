@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>緊急セキュリティ警報</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #f8f8f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      --tone-bg-top: #001f47;
+      --tone-bg-mid: #000b1a;
+      --tone-bg-deep: #00040a;
+      --panel-gradient-start: rgba(0, 40, 96, 0.92);
+      --panel-gradient-end: rgba(0, 21, 60, 0.78);
+      --accent-border-strong: #00aaff;
+      --accent-border-soft: rgba(0, 170, 255, 0.35);
+      --accent-glow-outer: rgba(0, 170, 255, 0.45);
+      --accent-glow-inner: rgba(0, 170, 255, 0.35);
+      --accent-text-strong: #00d9ff;
+      --accent-text-soft: #a5e9ff;
+      --alert-background: rgba(0, 110, 255, 0.15);
+      --alert-border: rgba(0, 170, 255, 0.8);
+      --alert-shadow: rgba(0, 140, 255, 0.2);
+      --card-surface: rgba(0, 0, 0, 0.35);
+      --cta-gradient-start: #0094ff;
+      --cta-gradient-end: #00ffe7;
+      --cta-shadow: rgba(0, 185, 255, 0.45);
+      --cta-shadow-hover: rgba(0, 215, 255, 0.6);
+      --accent-stripe: rgba(0, 170, 255, 0.08);
+      --footer-muted: rgba(162, 226, 255, 0.85);
+      background: radial-gradient(
+        circle at top,
+        var(--tone-bg-top) 0%,
+        var(--tone-bg-mid) 55%,
+        var(--tone-bg-deep) 100%
+      );
+      animation: colorCycle 7s ease-in-out infinite;
+    }
+
+    @keyframes colorCycle {
+      0%,
+      45% {
+        --tone-bg-top: #001f47;
+        --tone-bg-mid: #000b1a;
+        --tone-bg-deep: #00040a;
+        --panel-gradient-start: rgba(0, 40, 96, 0.92);
+        --panel-gradient-end: rgba(0, 21, 60, 0.78);
+        --accent-border-strong: #00aaff;
+        --accent-border-soft: rgba(0, 170, 255, 0.35);
+        --accent-glow-outer: rgba(0, 170, 255, 0.45);
+        --accent-glow-inner: rgba(0, 170, 255, 0.35);
+        --accent-text-strong: #00d9ff;
+        --accent-text-soft: #a5e9ff;
+        --alert-background: rgba(0, 110, 255, 0.15);
+        --alert-border: rgba(0, 170, 255, 0.8);
+        --alert-shadow: rgba(0, 140, 255, 0.2);
+        --card-surface: rgba(0, 0, 0, 0.35);
+        --cta-gradient-start: #0094ff;
+        --cta-gradient-end: #00ffe7;
+        --cta-shadow: rgba(0, 185, 255, 0.45);
+        --cta-shadow-hover: rgba(0, 215, 255, 0.6);
+        --accent-stripe: rgba(0, 170, 255, 0.08);
+        --footer-muted: rgba(162, 226, 255, 0.85);
+      }
+      50%,
+      100% {
+        --tone-bg-top: #003b1b;
+        --tone-bg-mid: #001808;
+        --tone-bg-deep: #000703;
+        --panel-gradient-start: rgba(0, 58, 18, 0.92);
+        --panel-gradient-end: rgba(0, 36, 10, 0.78);
+        --accent-border-strong: #00ff3f;
+        --accent-border-soft: rgba(0, 255, 63, 0.35);
+        --accent-glow-outer: rgba(0, 255, 127, 0.45);
+        --accent-glow-inner: rgba(0, 255, 63, 0.35);
+        --accent-text-strong: #46ff8e;
+        --accent-text-soft: #c6ffd8;
+        --alert-background: rgba(0, 255, 63, 0.15);
+        --alert-border: rgba(0, 255, 127, 0.8);
+        --alert-shadow: rgba(0, 255, 94, 0.2);
+        --card-surface: rgba(0, 0, 0, 0.35);
+        --cta-gradient-start: #00ff3f;
+        --cta-gradient-end: #a3ff00;
+        --cta-shadow: rgba(0, 255, 63, 0.45);
+        --cta-shadow-hover: rgba(86, 255, 0, 0.6);
+        --accent-stripe: rgba(0, 255, 63, 0.08);
+        --footer-muted: rgba(209, 255, 222, 0.85);
+      }
+    }
+
+    main {
+      max-width: 920px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--panel-gradient-start), var(--panel-gradient-end));
+      border: 3px solid var(--accent-border-strong);
+      border-radius: 16px;
+      padding: 48px 40px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45), 0 0 60px var(--accent-glow-outer);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.6s ease;
+    }
+
+    main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(135deg, transparent 0 18px, var(--accent-stripe) 18px 36px);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 8vw, 3.8rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--accent-text-strong);
+      text-shadow: 0 0 20px var(--accent-glow-inner);
+      transition: color 0.6s ease;
+    }
+
+    .skull {
+      font-size: clamp(6rem, 30vw, 12rem);
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .alert-message {
+      margin: 32px auto 40px;
+      padding: 24px 28px;
+      border: 2px dashed var(--alert-border);
+      background-color: var(--alert-background);
+      box-shadow: inset 0 0 30px var(--alert-shadow);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      transition: border-color 0.6s ease, background-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .alert-message strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .alert-details {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .alert-card {
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--card-surface);
+      border: 1px solid var(--accent-border-soft);
+      box-shadow: inset 0 0 20px var(--accent-glow-inner);
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .alert-card h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      color: var(--accent-text-strong);
+      letter-spacing: 0.05em;
+      transition: color 0.6s ease;
+    }
+
+    .alert-card p {
+      margin: 0;
+      color: var(--accent-text-soft);
+      line-height: 1.6;
+      transition: color 0.6s ease;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      align-self: center;
+      padding: 14px 32px;
+      background: linear-gradient(90deg, var(--cta-gradient-start), var(--cta-gradient-end));
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 20px 45px var(--cta-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 65px var(--cta-shadow-hover);
+    }
+
+    .cta span {
+      font-size: 1.4rem;
+    }
+
+    .footer-note {
+      margin-top: 48px;
+      font-size: 0.95rem;
+      color: var(--footer-muted);
+      text-align: center;
+      transition: color 0.6s ease;
+    }
+
+    .footer-note strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 36px 24px;
+      }
+
+      .alert-message {
+        font-size: 1rem;
+      }
+
+      .cta {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="skull" role="img" aria-label="警告: ドクロマーク">☠️</div>
+    <h1>EMERGENCY SECURITY BREACH</h1>
+    <div class="alert-message">
+      <strong>全社警戒レベル MAX!</strong>
+      システム内で異常な侵入活動が検出されました。複数の端末から同時に
+      謎のコマンドが実行され、機密データが赤色警報ゾーンへ流出中の可能性があります。
+      すべての利用者は即時にネットワーク接続を遮断し、緊急対応マニュアルを確認してください。
+    </div>
+
+    <div class="alert-details">
+      <div class="alert-card">
+        <h2>🔥 発生中の症状</h2>
+        <p>
+          ・暗号化されていないトラフィックに異常なスパイクを検知。<br />
+          ・社内掲示板がドクロマークでジャックされ、恐怖のサウンドが再生。<br />
+          ・サーバールームの表示灯が目まぐるしく赤く点滅中。
+        </p>
+      </div>
+      <div class="alert-card">
+        <h2>⚠️ 想定される影響</h2>
+        <p>
+          ・資格情報の大規模漏えいによる全面停止リスク。<br />
+          ・社外秘プロジェクトが映画級のスリルで晒される危険性。<br />
+          ・重大インシデント発生時の罰金・信用失墜コストが天井知らず。
+        </p>
+      </div>
+      <div class="alert-card">
+        <h2>🛡️ 応急対応</h2>
+        <p>
+          1. 端末をエアギャップゾーンへ避難。<br />
+          2. インシデントレスポンスチームへ即時連絡。<br />
+          3. 研修用の演習として事後レポートをまとめ、再発防止策を共有。
+        </p>
+      </div>
+    </div>
+
+    <a class="cta" href="inquiry.html">
+      <span>☏</span> 緊急連絡フォームへ
+    </a>
+
+    <p class="footer-note">
+      ※ 本ページは演習用に誇張されたシナリオです。実際の対応手順は
+      <strong>組織の公式インシデント対応計画</strong>に従ってください。
+    </p>
+  </main>
+</body>
+</html>
